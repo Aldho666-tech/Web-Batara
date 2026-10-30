@@ -39,6 +39,8 @@ assets/section_images/HOME_PAGE-06*
 .idea/
 *.swp
 *.swo
+.agents/
+assets/images/testimony_backup/
 
 # Netlify local cache
 .netlify/

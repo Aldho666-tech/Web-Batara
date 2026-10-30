@@ -187,13 +187,27 @@ a, button { transition: all var(--duration-fast) var(--ease-in-out); }
 }
 
 .house-card {
-  transition: all var(--duration-base) var(--ease-spring);
+  transition: transform var(--duration-base) var(--ease-spring),
+              box-shadow var(--duration-base) var(--ease-spring);
 }
 .house-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 20px 40px rgba(21, 49, 30, 0.12);
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px -10px rgba(21, 49, 30, 0.14);
 }
 .house-card.is-hidden { display: none !important; }
+
+.house-card .house-card-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.house-card:hover .house-card-img-wrap img {
+  transform: scale(1.05);
+}
+
+
+
 
 .testimonial-card {
   transition: all var(--duration-base) var(--ease-spring);
@@ -642,29 +656,33 @@ input:focus, textarea:focus, select:focus {
     margin-right: 0 !important;
   }
 
-  /* Body bottom padding so content is never covered by mobile bottom bar */
+  /* Body bottom padding so content is never covered by floating mobile bottom bar */
   body {
-    padding-bottom: 86px !important;
+    padding-bottom: 96px !important;
   }
 
-  /* Adjust floating WA button position above bottom nav on mobile */
+  /* Adjust floating WA button position above floating bottom nav on mobile */
   .wa-floating-btn-container {
-    bottom: calc(env(safe-area-inset-bottom, 0px) + 78px) !important;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 84px) !important;
+    right: 14px !important;
   }
 
   #backToTopBtn {
-    bottom: calc(env(safe-area-inset-bottom, 0px) + 78px) !important;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 84px) !important;
+    left: 14px !important;
   }
 }
 
 /* ==========================================================================
-   MOBILE BOTTOM APP BAR (Exact match to reference UI in website greens)
+   MOBILE BOTTOM APP BAR (Modern Floating Pill Navigation - Reference UI)
    ========================================================================== */
 .mobile-bottom-bar-wrapper {
   position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 14px);
+  left: 14px;
+  right: 14px;
+  max-width: 330px;
+  margin: 0 auto;
   z-index: 45;
   pointer-events: none;
   display: block;
@@ -679,22 +697,21 @@ input:focus, textarea:focus, select:focus {
 .mobile-bottom-bar {
   pointer-events: auto;
   position: relative;
-  background: #15311e;
-  border-top: 1px solid rgba(134, 207, 94, 0.2);
-  border-top-left-radius: 24px;
-  border-top-right-radius: 24px;
-  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.35);
-  padding: 4px 6px calc(env(safe-area-inset-bottom, 0px) + 6px) 6px;
-  max-width: 480px;
-  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(21, 49, 30, 0.08);
+  border-radius: 9999px;
+  box-shadow: 0 10px 32px -4px rgba(21, 49, 30, 0.14), 0 2px 10px rgba(0, 0, 0, 0.04);
+  padding: 4px;
 }
 
-/* 5-Column Navigation Grid */
+/* 4-Column Navigation Grid */
 .mobile-nav-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr 1.25fr 1fr 1fr;
+  grid-template-columns: repeat(4, 1fr);
   align-items: center;
-  position: relative;
+  gap: 3px;
 }
 
 /* Regular Nav Item */
@@ -704,160 +721,72 @@ input:focus, textarea:focus, select:focus {
   align-items: center;
   justify-content: center;
   text-decoration: none;
-  color: #97a099;
-  font-family: var(--font-heading);
-  font-size: 11px;
+  color: #738077;
+  font-family: var(--font-heading, 'Syne', sans-serif);
+  font-size: 10px;
   font-weight: 600;
-  padding: 4px 2px;
+  padding: 6px 2px 4px 2px;
+  border-radius: 9999px;
   position: relative;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
   min-height: 48px;
+  background: transparent;
+  border: none;
+}
+
+.mobile-nav-link svg {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.2s ease, color 0.2s ease;
+  margin-bottom: 2px;
 }
 
 .mobile-nav-link:active {
   transform: scale(0.92);
 }
 
-.mobile-nav-link svg {
-  width: 22px;
-  height: 22px;
-  transition: transform 0.2s ease, color 0.2s ease;
+.mobile-nav-link:hover:not(.is-active) {
+  color: #15311e;
+  background: rgba(238, 247, 237, 0.45);
 }
 
-/* Active Indicator Dash Above Icon (Exact Match to Reference Image) */
-.mobile-nav-link .nav-dash-indicator {
-  width: 14px;
-  height: 3px;
-  background-color: #86cf5e;
-  border-radius: 9999px;
-  margin-bottom: 3px;
-  opacity: 0;
-  transform: scaleX(0);
-  transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
+/* Active Indicator State (Matching Reference Variant 3: Soft Pill Capsule Highlight) */
 .mobile-nav-link.is-active {
-  color: #86cf5e;
-}
-
-.mobile-nav-link.is-active .nav-dash-indicator {
-  opacity: 1;
-  transform: scaleX(1);
+  background: #eef7ed;
+  color: #15311e;
+  font-weight: 700;
 }
 
 .mobile-nav-link.is-active svg {
-  color: #86cf5e;
+  color: #15311e;
   transform: translateY(-1px);
 }
 
-/* Center Elevated Button (Exact Match to Reference Image) */
-.mobile-nav-center-col {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-end;
-  position: relative;
-  padding-bottom: 2px;
-}
-
-.mobile-center-pedestal {
-  position: absolute;
-  top: -26px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 62px;
-  height: 62px;
+/* Accent Indicator Dot (Matching Reference Variant 2 & 3) */
+.mobile-nav-link .nav-active-dot {
+  width: 4px;
+  height: 4px;
   border-radius: 50%;
-  background: #15311e;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 10;
-  box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.3);
-  border: 4px solid #ffffff;
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+  background: #86cf5e;
+  margin-top: 2px;
+  opacity: 0;
+  transform: scale(0);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Concave curved shoulders connecting the center dome to the bar (matching reference) */
-.mobile-center-pedestal::before {
-  content: '';
-  position: absolute;
-  top: 24px;
-  left: -13px;
-  width: 14px;
-  height: 14px;
-  background: transparent;
-  border-bottom-right-radius: 12px;
-  box-shadow: 4px 4px 0 0 #15311e;
-  pointer-events: none;
+.mobile-nav-link.is-active .nav-active-dot {
+  opacity: 1;
+  transform: scale(1);
 }
 
-.mobile-center-pedestal::after {
-  content: '';
-  position: absolute;
-  top: 24px;
-  right: -13px;
-  width: 14px;
-  height: 14px;
-  background: transparent;
-  border-bottom-left-radius: 12px;
-  box-shadow: -4px 4px 0 0 #15311e;
-  pointer-events: none;
-}
-
-.mobile-center-btn {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #1ebd5a 0%, #15311e 100%);
-  color: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 12px rgba(21, 49, 30, 0.4);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  text-decoration: none;
-}
-
-.mobile-center-btn:active {
-  transform: scale(0.92);
-}
-
-.mobile-center-btn svg {
-  width: 25px;
-  height: 25px;
-  color: #ffffff;
-}
-
-/* When Center Item is Active */
-.mobile-center-pedestal.is-active .mobile-center-btn {
-  background: linear-gradient(135deg, #86cf5e 0%, #1ebd5a 100%);
-  box-shadow: 0 0 20px rgba(134, 207, 94, 0.65);
-}
-
-.mobile-center-pedestal.is-active .mobile-center-btn svg {
-  color: #15311e;
-}
-
-.mobile-center-label {
-  font-family: var(--font-heading);
-  font-size: 11px;
-  font-weight: 700;
-  color: #97a099;
-  margin-top: 36px;
-  line-height: 1;
-  text-align: center;
-  transition: color 0.2s ease;
-}
-
-.mobile-nav-center-col.is-active .mobile-center-label,
-.mobile-center-col.is-active .mobile-center-label {
-  color: #86cf5e;
+/* Compatibility for old dash indicator if present */
+.mobile-nav-link .nav-dash-indicator {
+  display: none;
 }
 
 /* TABLET */
 @media (min-width: 640px) and (max-width: 1023px) {
-  .house-card img { height: 210px; }
+  /* Tablet-specific adjustments if needed */
 }
 
 /* REDUCED MOTION ACCESSIBILITY */
@@ -928,4 +857,190 @@ input:focus, textarea:focus, select:focus {
 
 .matrix-table tr:hover td {
   background-color: #f7faf7;
+}
+
+/* ============================================================
+   Article Showcase Cards (Modern Architectural Triad Layout)
+   ============================================================ */
+.article-showcase-card {
+  position: relative;
+  border-radius: 32px;
+  border-bottom-right-radius: 0 !important;
+  overflow: hidden;
+  transition: transform var(--duration-base) var(--ease-spring),
+              box-shadow var(--duration-base) var(--ease-spring);
+}
+
+.article-showcase-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 48px -12px rgba(21, 49, 30, 0.16);
+}
+
+/* Bottom-Right Inverted Radius Cutout */
+.article-corner-cutout {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 72px;
+  height: 72px;
+  background-color: #ffffff;
+  border-top-left-radius: 28px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+}
+
+/* Concave corner fillets connecting the card border to the cutout */
+.article-corner-cutout::before {
+  content: '';
+  position: absolute;
+  bottom: 72px;
+  right: 0;
+  width: 22px;
+  height: 22px;
+  background: radial-gradient(circle at 0% 0%, transparent 22px, #ffffff 22.5px);
+  pointer-events: none;
+}
+
+.article-corner-cutout::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 72px;
+  width: 22px;
+  height: 22px;
+  background: radial-gradient(circle at 0% 0%, transparent 22px, #ffffff 22.5px);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   RUNNING TESTIMONIAL CARDS (Seamless Infinite Marquee)
+   ========================================================================== */
+.testimony-marquee-wrapper {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 8px 0 24px 0;
+  mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+}
+
+.testimony-marquee-track {
+  display: flex;
+  gap: 20px;
+  width: max-content;
+  animation: testimonyScrollMobile 35s linear infinite;
+  will-change: transform;
+}
+
+.testimony-marquee-wrapper:hover .testimony-marquee-track,
+.testimony-marquee-track:hover,
+.testimony-marquee-track.is-paused {
+  animation-play-state: paused;
+}
+
+@keyframes testimonyScrollMobile {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(-50% - 10px));
+  }
+}
+
+.testimony-card-item {
+  width: 290px;
+  flex-shrink: 0;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+}
+
+@media (min-width: 640px) {
+  .testimony-card-item {
+    width: 350px;
+  }
+  .testimony-marquee-track {
+    gap: 24px;
+    animation: testimonyScrollDesktop 45s linear infinite;
+  }
+  @keyframes testimonyScrollDesktop {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(calc(-50% - 12px));
+    }
+  }
+}
+
+@media (min-width: 1024px) {
+  .testimony-card-item {
+    width: 380px;
+  }
+}
+
+/* ============================================================
+   GSAP & FRAMER-STYLE PARALLAX PINNED STACKING CARDS
+   ============================================================ */
+.tipe-stack-container {
+  position: relative;
+  width: 100%;
+}
+
+.tipe-stack-stage {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - 150px);
+  max-height: 590px;
+  min-height: 480px;
+  border-radius: 24px;
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+@media (max-width: 639px) {
+  .tipe-stack-stage {
+    height: calc(100dvh - 130px);
+    max-height: none;
+    min-height: 480px;
+    border-radius: 18px;
+  }
+}
+
+.tipe-stack-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 28px;
+  background-color: #ffffff;
+  border: 1px solid rgba(216, 226, 220, 0.9);
+  box-shadow: 0 24px 50px -12px rgba(21, 49, 30, 0.16),
+              0 6px 20px rgba(21, 49, 30, 0.05);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  transform-origin: center top;
+  will-change: transform, opacity, filter;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+.tipe-stack-card::-webkit-scrollbar {
+  width: 5px;
+}
+.tipe-stack-card::-webkit-scrollbar-track {
+  background: transparent;
+}
+.tipe-stack-card::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 10px;
+}
+
+@media (max-width: 639px) {
+  .tipe-stack-card {
+    border-radius: 20px;
+    padding: 1.25rem 1rem !important;
+  }
 }
