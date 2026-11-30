@@ -576,6 +576,9 @@ function tipeUnits() {
 function tipeTrack() {
   return document.getElementById('tipeUnitList');
 }
+function trackPad(track) {
+  return parseFloat(getComputedStyle(track).scrollPaddingLeft) || 0;
+}
 function pad2(n) {
   return String(n).padStart(2, '0');
 }
@@ -590,8 +593,17 @@ function setActiveUnit(index) {
   document.querySelectorAll('.unit-jump-pill').forEach(link => {
     const active = link.getAttribute('data-unit') === unitId;
     link.classList.toggle('is-active', active);
-    if (active) link.setAttribute('aria-current', 'true');
-    else link.removeAttribute('aria-current');
+    if (active) {
+      link.setAttribute('aria-current', 'true');
+      // Di HP baris nama unit bisa digeser: pastikan unit aktif terlihat
+      const bar = link.parentElement;
+      if (bar && bar.scrollWidth > bar.clientWidth) {
+        const left = link.offsetLeft - bar.offsetLeft;
+        if (left < bar.scrollLeft || left + link.offsetWidth > bar.scrollLeft + bar.clientWidth) {
+          bar.scrollTo({ left: Math.max(0, left - 16), behavior: 'smooth' });
+        }
+      }
+    } else link.removeAttribute('aria-current');
   });
   cards.forEach((c, i) => c.setAttribute('aria-hidden', i === index ? 'false' : 'true'));
 
@@ -611,7 +623,7 @@ function scrollTrackTo(index, smooth) {
   const track = tipeTrack();
   const card = window.tipeVisibleCards[index];
   if (!track || !card) return;
-  track.scrollTo({ left: card.offsetLeft - track.offsetLeft, behavior: smooth === false ? 'auto' : 'smooth' });
+  track.scrollTo({ left: card.offsetLeft - track.offsetLeft - trackPad(track), behavior: smooth === false ? 'auto' : 'smooth' });
   setActiveUnit(index);
 }
 
@@ -681,7 +693,7 @@ function initTipeUnitSlider() {
       const cards = window.tipeVisibleCards;
       let best = 0, bestDist = Infinity;
       cards.forEach((c, i) => {
-        const d = Math.abs((c.offsetLeft - track.offsetLeft) - track.scrollLeft);
+        const d = Math.abs((c.offsetLeft - track.offsetLeft - trackPad(track)) - track.scrollLeft);
         if (d < bestDist) { bestDist = d; best = i; }
       });
       if (best !== window.tipeActiveCardIndex) setActiveUnit(best);

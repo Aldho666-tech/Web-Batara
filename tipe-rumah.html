@@ -8,11 +8,11 @@
   <meta name="description"
     content="Pilihan tipe rumah Kalmia, Krisan, Daisy, Amarilys, dan Amarilys Plus di Batara Parkview. Desain modern, spesifikasi material premium, cicilan bersubsidi & komersil.">
 
-  <!-- Google Fonts: Google Sans (Plus Jakarta Sans), Poppins & Syne -->
+  <!-- Google Fonts: Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,600;1,700;1,800&family=Syne:wght@500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap"
     rel="stylesheet">
 
   <!-- Tailwind CSS -->
@@ -35,9 +35,10 @@
             }
           },
           fontFamily: {
-            syne: ['"Google Sans"', '"Plus Jakarta Sans"', 'Syne', 'sans-serif'],
-            heading: ['"Google Sans"', '"Plus Jakarta Sans"', 'Syne', 'sans-serif'],
-            poppins: ['Poppins', 'sans-serif'],
+            syne: ['"Plus Jakarta Sans"', 'sans-serif'],
+            heading: ['"Plus Jakarta Sans"', 'sans-serif'],
+            poppins: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
           }
         }
       }
@@ -45,7 +46,7 @@
   </script>
 
   <!-- Custom Styles -->
-  <link rel="stylesheet" href="assets/css/style.css?v=2.4">
+  <link rel="stylesheet" href="assets/css/style.css?v=3.0">
 </head>
 
 <body class="bg-white text-batara-dark antialiased font-poppins selection:bg-batara-lime selection:text-batara-dark">
@@ -115,24 +116,9 @@
       <div
         class="max-w-[1200px] mx-auto px-4 sm:px-10 lg:px-16 flex flex-col md:flex-row md:items-center justify-between gap-3">
         <!-- Minimal Segmented Filter Tabs & Quick Jump Pills -->
-        <div class="flex items-center gap-2 flex-wrap">
-          <div class="inline-flex p-1 bg-gray-100 rounded-xl gap-1 shrink-0">
-            <button type="button" onclick="filterTipeRumah('all', this)"
-              class="tipe-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-syne font-semibold transition-all bg-batara-dark text-white shadow-xs">
-              Semua (5)
-            </button>
-            <button type="button" onclick="filterTipeRumah('subsidi', this)"
-              class="tipe-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-syne font-semibold transition-all bg-transparent text-gray-600 hover:text-batara-dark">
-              Subsidi (3)
-            </button>
-            <button type="button" onclick="filterTipeRumah('komersil', this)"
-              class="tipe-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-syne font-semibold transition-all bg-transparent text-gray-600 hover:text-batara-dark">
-              Komersil (2)
-            </button>
-          </div>
-
+        <div class="flex items-center gap-2 min-w-0">
           <!-- Unit Quick Jump Pills -->
-          <div class="hidden sm:inline-flex items-center gap-5 overflow-x-auto no-scrollbar py-0.5 pl-3">
+          <div class="inline-flex items-center gap-5 overflow-x-auto no-scrollbar py-1 max-w-full">
             <a href="#kalmia" onclick="if(window.goToUnitCard){window.goToUnitCard('kalmia'); return false;}"
               class="unit-jump-pill"
               data-unit="kalmia">Kalmia</a>
@@ -188,10 +174,9 @@
         <!-- 01. KALMIA -->
         <article id="kalmia" data-category="subsidi" class="tipe-unit unit-row" aria-roledescription="slide">
           <header class="unit-head">
-            <div>
-              <p class="unit-eyebrow">Subsidi FLPP &middot; Tipe 30/60</p>
+            <div class="unit-title">
               <h2 class="unit-name">Kalmia</h2>
-              <p class="unit-size">Luas bangunan 30 m² &middot; Luas tanah 60 m²</p>
+              <p class="unit-size"><abbr title="Luas bangunan">LB</abbr> 30 m² &middot; <abbr title="Luas tanah">LT</abbr> 60 m²</p>
             </div>
             <div class="unit-price-cta">
               <p class="unit-price"><span>Harga mulai</span>Rp185 jutaan</p>
@@ -207,25 +192,21 @@
               <figure class="unit-photo">
                 <img src="assets/images/house-kalmia.webp" alt="Tampak depan rumah tipe Kalmia, Batara Parkview" width="1400" height="1400" loading="lazy" decoding="async">
               </figure>
-              <div class="unit-copy">
-                <p class="unit-lead">Satu-satunya tipe subsidi dengan plafon gypsum dan <i>drop ceiling</i> di ruang tamu. Langit-langit ruang depan jadi bertingkat dan terlihat lebih rapi saat pertama kali masuk rumah.</p>
-                <p class="unit-note">Dinding bata ringan diplester dan diaci, lantai keramik 40×40 cm.</p>
-              </div>
             </div>
             <aside class="unit-side" aria-label="Denah dan spesifikasi Kalmia">
               <figure class="unit-plan">
                 <button type="button" onclick="openDenahModal('assets/images/denah-kalmia.jpg', 'Kalmia 30/60')" aria-label="Perbesar denah tipe Kalmia">
                   <img src="assets/images/denah-kalmia.webp" alt="Denah rumah tipe Kalmia" loading="lazy" decoding="async">
                 </button>
-                <figcaption>Denah tata ruang <span><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.2-5.2M10.5 7.5v6m-3-3h6M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"/></svg> Perbesar</span></figcaption>
+                <figcaption><span class="unit-plan-label">Denah tata ruang</span> <span class="unit-plan-zoom"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.2-5.2M10.5 7.5v6m-3-3h6M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"/></svg> Perbesar</span></figcaption>
               </figure>
               <div class="unit-facts">
                 <dl class="unit-meta">
-                  <div><dt>Kamar tidur</dt><dd>2</dd></div>
-                  <div><dt>Kamar mandi</dt><dd>1</dd></div>
-                  <div><dt>Carport</dt><dd>1 mobil</dd></div>
-                  <div><dt>Listrik</dt><dd>1.300 W</dd></div>
-                  <div><dt>Air</dt><dd>Komunal</dd></div>
+                  <div><dt class="sr-only">Kamar tidur</dt><dd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V7"/><path d="M3 14h18v4"/><path d="M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11.5" r="1.5"/></svg><span>2 Kamar tidur</span></dd></div>
+                  <div><dt class="sr-only">Kamar mandi</dt><dd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v2a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-2z"/><path d="M6 12V6a2 2 0 0 1 3.5-1.3"/><path d="M8 19l-1 2M16 19l1 2"/></svg><span>1 Kamar mandi</span></dd></div>
+                  <div><dt class="sr-only">Carport</dt><dd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l2-4.5A2 2 0 0 1 8.8 5h6.4a2 2 0 0 1 1.8 1.5L19 11v5"/><path d="M3 16h18v2H3z"/><path d="M5 11h14"/><circle cx="7.5" cy="13.5" r=".6"/><circle cx="16.5" cy="13.5" r=".6"/></svg><span>Carport 1 mobil</span></dd></div>
+                  <div><dt class="sr-only">Listrik</dt><dd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6L13 3z"/></svg><span>Listrik 1.300 W</span></dd></div>
+                  <div><dt class="sr-only">Air</dt><dd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c3 3.6 6 7 6 10.5a6 6 0 0 1-12 0c0-3.5 3-6.9 6-10.5z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/></svg><span>Air komunal</span></dd></div>
                 </dl>
                 <details class="unit-specs">
                   <summary>Spesifikasi teknis lengkap <span>14 item</span></summary>
@@ -254,10 +235,9 @@
         <!-- 02. KRISAN -->
         <article id="krisan" data-category="subsidi" class="tipe-unit unit-row" aria-roledescription="slide">
           <header class="unit-head">
-            <div>
-              <p class="unit-eyebrow">Subsidi FLPP &middot; Tipe 30/60</p>
+            <div class="unit-title">
               <h2 class="unit-name">Krisan</h2>
-              <p class="unit-size">Luas bangunan 30 m² &middot; Luas tanah 60 m²</p>
+              <p class="unit-size"><abbr title="Luas bangunan">LB</abbr> 30 m² &middot; <abbr title="Luas tanah">LT</abbr> 60 m²</p>
             </div>
             <div class="unit-price-cta">
               <p class="unit-price"><span>Harga mulai</span>Rp185 jutaan</p>
@@ -273,25 +253,21 @@
               <figure class="unit-photo">
                 <img src="assets/images/house-krisan.webp" alt="Tampak depan rumah tipe Krisan, Batara Parkview" width="1400" height="1400" loading="lazy" decoding="async">
               </figure>
-              <div class="unit-copy">
-                <p class="unit-lead">Fokus Krisan ada di bagian rumah yang paling sering terkena panas dan hujan: atap genteng beton ex. Monier dan cat eksterior Propan.</p>
-                <p class="unit-note">Plafon GRC dengan rangka hollow, lantai keramik 40×40 cm.</p>
-              </div>
             </div>
             <aside class="unit-side" aria-label="Denah dan spesifikasi Krisan">
               <figure class="unit-plan">
                 <button type="button" onclick="openDenahModal('assets/images/denah-krisan.jpg', 'Krisan 30/60')" aria-label="Perbesar denah tipe Krisan">
                   <img src="assets/images/denah-krisan.webp" alt="Denah rumah tipe Krisan" loading="lazy" decoding="async">
                 </button>
-                <figcaption>Denah tata ruang <span><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.2-5.2M10.5 7.5v6m-3-3h6M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"/></svg> Perbesar</span></figcaption>
+                <figcaption><span class="unit-plan-label">Denah tata ruang</span> <span class="unit-plan-zoom"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.2-5.2M10.5 7.5v6m-3-3h6M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"/></svg> Perbesar</span></figcaption>
               </figure>
               <div class="unit-facts">
                 <dl class="unit-meta">
-                  <div><dt>Kamar tidur</dt><dd>2</dd></div>
-                  <div><dt>Kamar mandi</dt><dd>1</dd></div>
-                  <div><dt>Carport</dt><dd>1 mobil</dd></div>
-                  <div><dt>Listrik</dt><dd>1.300 W</dd></div>
-                  <div><dt>Air</dt><dd>Komunal</dd></div>
+                  <div><dt class="sr-only">Kamar tidur</dt><dd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V7"/><path d="M3 14h18v4"/><path d="M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11.5" r="1.5"/></svg><span>2 Kamar tidur</span></dd></div>
+                  <div><dt class="sr-only">Kamar mandi</dt><dd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v2a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-2z"/><path d="M6 12V6a2 2 0 0 1 3.5-1.3"/><path d="M8 19l-1 2M16 19l1 2"/></svg><span>1 Kamar mandi</span></dd></div>
+                  <div><dt class="sr-only">Carport</dt><dd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l2-4.5A2 2 0 0 1 8.8 5h6.4a2 2 0 0 1 1.8 1.5L19 11v5"/><path d="M3 16h18v2H3z"/><path d="M5 11h14"/><circle cx="7.5" cy="13.5" r=".6"/><circle cx="16.5" cy="13.5" r=".6"/></svg><span>Carport 1 mobil</span></dd></div>
+                  <div><dt class="sr-only">Listrik</dt><dd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6L13 3z"/></svg><span>Listrik 1.300 W</span></dd></div>
+                  <div><dt class="sr-only">Air</dt><dd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c3 3.6 6 7 6 10.5a6 6 0 0 1-12 0c0-3.5 3-6.9 6-10.5z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/></svg><span>Air komunal</span></dd></div>
                 </dl>
                 <details class="unit-specs">
                   <summary>Spesifikasi teknis lengkap <span>15 item</span></summary>
@@ -321,10 +297,9 @@
         <!-- 03. DAISY -->
         <article id="daisy" data-category="subsidi" class="tipe-unit unit-row" aria-roledescription="slide">
           <header class="unit-head">
-            <div>
-              <p class="unit-eyebrow">Subsidi FLPP &middot; Tipe 30/60</p>
+            <div class="unit-title">
               <h2 class="unit-name">Daisy</h2>
-              <p class="unit-size">Luas bangunan 30 m² &middot; Luas tanah 60 m²</p>
+              <p class="unit-size"><abbr title="Luas bangunan">LB</abbr> 30 m² &middot; <abbr title="Luas tanah">LT</abbr> 60 m²</p>
             </div>
             <div class="unit-price-cta">
               <p class="unit-price"><span>Harga mulai</span>Rp185 jutaan</p>
@@ -340,25 +315,21 @@
               <figure class="unit-photo">
                 <img src="assets/images/house-daisy.webp" alt="Tampak depan rumah tipe Daisy, Batara Parkview" width="1400" height="1400" loading="lazy" decoding="async">
               </figure>
-              <div class="unit-copy">
-                <p class="unit-lead">Material dan tata ruangnya sama dengan Krisan. Bedanya di tampilan: aksen warna pada fasad dan plafon ruang tamu yang lebih tinggi, sehingga ruang depan terasa lebih lega.</p>
-                <p class="unit-note">Atap genteng beton ex. Monier, plafon GRC, lantai keramik 40×40 cm.</p>
-              </div>
             </div>
             <aside class="unit-side" aria-label="Denah dan spesifikasi Daisy">
               <figure class="unit-plan">
                 <button type="button" onclick="openDenahModal('assets/images/denah-krisan.jpg', 'Daisy 30/60')" aria-label="Perbesar denah tipe Daisy">
                   <img src="assets/images/denah-krisan.webp" alt="Denah rumah tipe Daisy" loading="lazy" decoding="async">
                 </button>
-                <figcaption>Denah tata ruang <span><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.2-5.2M10.5 7.5v6m-3-3h6M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"/></svg> Perbesar</span></figcaption>
+                <figcaption><span class="unit-plan-label">Denah tata ruang</span> <span class="unit-plan-zoom"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.2-5.2M10.5 7.5v6m-3-3h6M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"/></svg> Perbesar</span></figcaption>
               </figure>
               <div class="unit-facts">
                 <dl class="unit-meta">
-                  <div><dt>Kamar tidur</dt><dd>2</dd></div>
-                  <div><dt>Kamar mandi</dt><dd>1</dd></div>
-                  <div><dt>Carport</dt><dd>1 mobil</dd></div>
-                  <div><dt>Listrik</dt><dd>1.300 W</dd></div>
-                  <div><dt>Air</dt><dd>Komunal</dd></div>
+                  <div><dt class="sr-only">Kamar tidur</dt><dd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V7"/><path d="M3 14h18v4"/><path d="M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11.5" r="1.5"/></svg><span>2 Kamar tidur</span></dd></div>
+                  <div><dt class="sr-only">Kamar mandi</dt><dd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v2a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-2z"/><path d="M6 12V6a2 2 0 0 1 3.5-1.3"/><path d="M8 19l-1 2M16 19l1 2"/></svg><span>1 Kamar mandi</span></dd></div>
+                  <div><dt class="sr-only">Carport</dt><dd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l2-4.5A2 2 0 0 1 8.8 5h6.4a2 2 0 0 1 1.8 1.5L19 11v5"/><path d="M3 16h18v2H3z"/><path d="M5 11h14"/><circle cx="7.5" cy="13.5" r=".6"/><circle cx="16.5" cy="13.5" r=".6"/></svg><span>Carport 1 mobil</span></dd></div>
+                  <div><dt class="sr-only">Listrik</dt><dd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6L13 3z"/></svg><span>Listrik 1.300 W</span></dd></div>
+                  <div><dt class="sr-only">Air</dt><dd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c3 3.6 6 7 6 10.5a6 6 0 0 1-12 0c0-3.5 3-6.9 6-10.5z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/></svg><span>Air komunal</span></dd></div>
                 </dl>
                 <details class="unit-specs">
                   <summary>Spesifikasi teknis lengkap <span>14 item</span></summary>
@@ -387,10 +358,9 @@
         <!-- 04. AMARILYS -->
         <article id="amarilys" data-category="komersil" class="tipe-unit unit-row" aria-roledescription="slide">
           <header class="unit-head">
-            <div>
-              <p class="unit-eyebrow">Komersil &middot; Tipe 30/60</p>
+            <div class="unit-title">
               <h2 class="unit-name">Amarilys</h2>
-              <p class="unit-size">Luas bangunan 30 m² &middot; Luas tanah 60 m²</p>
+              <p class="unit-size"><abbr title="Luas bangunan">LB</abbr> 30 m² &middot; <abbr title="Luas tanah">LT</abbr> 60 m²</p>
             </div>
             <div class="unit-price-cta">
               <p class="unit-price"><span>Harga mulai</span>Rp300 jutaan</p>
@@ -406,25 +376,21 @@
               <figure class="unit-photo">
                 <img src="assets/images/house-amarilys.webp" alt="Tampak depan rumah tipe Amarilys, Batara Parkview" width="1400" height="1400" loading="lazy" decoding="async">
               </figure>
-              <div class="unit-copy">
-                <p class="unit-lead">Ukuran sama dengan tipe subsidi, tapi materialnya naik kelas: lantai granit 60×60 cm, pintu utama panel kayu meranti, dan kloset duduk.</p>
-                <p class="unit-note">Meja dapur beton dengan sink dan lantai carport berkeramik sudah termasuk. Listrik 2.200 watt.</p>
-              </div>
             </div>
             <aside class="unit-side" aria-label="Denah dan spesifikasi Amarilys">
               <figure class="unit-plan">
                 <button type="button" onclick="openDenahModal('assets/images/denah-amarilys.png', 'Amarilys 30/60')" aria-label="Perbesar denah tipe Amarilys">
                   <img src="assets/images/denah-amarilys.webp" alt="Denah rumah tipe Amarilys" loading="lazy" decoding="async">
                 </button>
-                <figcaption>Denah tata ruang <span><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.2-5.2M10.5 7.5v6m-3-3h6M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"/></svg> Perbesar</span></figcaption>
+                <figcaption><span class="unit-plan-label">Denah tata ruang</span> <span class="unit-plan-zoom"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.2-5.2M10.5 7.5v6m-3-3h6M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"/></svg> Perbesar</span></figcaption>
               </figure>
               <div class="unit-facts">
                 <dl class="unit-meta">
-                  <div><dt>Kamar tidur</dt><dd>2</dd></div>
-                  <div><dt>Kamar mandi</dt><dd>1, kloset duduk</dd></div>
-                  <div><dt>Lantai</dt><dd>Granit 60×60</dd></div>
-                  <div><dt>Dapur</dt><dd>Meja beton + sink</dd></div>
-                  <div><dt>Listrik</dt><dd>2.200 W</dd></div>
+                  <div><dt class="sr-only">Kamar tidur</dt><dd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V7"/><path d="M3 14h18v4"/><path d="M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11.5" r="1.5"/></svg><span>2 Kamar tidur</span></dd></div>
+                  <div><dt class="sr-only">Kamar mandi</dt><dd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v2a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-2z"/><path d="M6 12V6a2 2 0 0 1 3.5-1.3"/><path d="M8 19l-1 2M16 19l1 2"/></svg><span>1 KM, kloset duduk</span></dd></div>
+                  <div><dt class="sr-only">Lantai</dt><dd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M12 3.5v17M3.5 12h17"/></svg><span>Granit 60×60</span></dd></div>
+                  <div><dt class="sr-only">Dapur</dt><dd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18"/><path d="M5 12v7h14v-7"/><path d="M9 12V8a3 3 0 0 1 6 0"/><path d="M15 8h2"/></svg><span>Meja dapur + sink</span></dd></div>
+                  <div><dt class="sr-only">Listrik</dt><dd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6L13 3z"/></svg><span>Listrik 2.200 W</span></dd></div>
                 </dl>
                 <details class="unit-specs">
                   <summary>Spesifikasi teknis lengkap <span>17 item</span></summary>
@@ -456,10 +422,9 @@
         <!-- 05. AMARILYS PLUS -->
         <article id="amarilys-plus" data-category="komersil" class="tipe-unit unit-row" aria-roledescription="slide">
           <header class="unit-head">
-            <div>
-              <p class="unit-eyebrow">Komersil &middot; Tipe 30/60</p>
+            <div class="unit-title">
               <h2 class="unit-name">Amarilys Plus</h2>
-              <p class="unit-size">Luas bangunan 30 m² &middot; Luas tanah 60 m²</p>
+              <p class="unit-size"><abbr title="Luas bangunan">LB</abbr> 30 m² &middot; <abbr title="Luas tanah">LT</abbr> 60 m²</p>
             </div>
             <div class="unit-price-cta">
               <p class="unit-price"><span>Harga mulai</span>Rp300 jutaan</p>
@@ -475,25 +440,21 @@
               <figure class="unit-photo">
                 <img src="assets/images/house-amarilys-plus.webp" alt="Tampak depan rumah tipe Amarilys Plus, Batara Parkview" width="1400" height="1400" loading="lazy" decoding="async">
               </figure>
-              <div class="unit-copy">
-                <p class="unit-lead">Semua yang ada di Amarilys, ditambah pagar besi di depan rumah. Tipe ini paling lengkap untuk langsung ditempati.</p>
-                <p class="unit-note">Granit 60×60 cm, pintu panel meranti, kloset duduk, meja dapur beton, carport berkeramik, listrik 2.200 watt.</p>
-              </div>
             </div>
             <aside class="unit-side" aria-label="Denah dan spesifikasi Amarilys Plus">
               <figure class="unit-plan">
                 <button type="button" onclick="openDenahModal('assets/images/denah-amarilys.png', 'Amarilys Plus 30/60')" aria-label="Perbesar denah tipe Amarilys Plus">
                   <img src="assets/images/denah-amarilys.webp" alt="Denah rumah tipe Amarilys Plus" loading="lazy" decoding="async">
                 </button>
-                <figcaption>Denah tata ruang <span><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.2-5.2M10.5 7.5v6m-3-3h6M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"/></svg> Perbesar</span></figcaption>
+                <figcaption><span class="unit-plan-label">Denah tata ruang</span> <span class="unit-plan-zoom"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.2-5.2M10.5 7.5v6m-3-3h6M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"/></svg> Perbesar</span></figcaption>
               </figure>
               <div class="unit-facts">
                 <dl class="unit-meta">
-                  <div><dt>Kamar tidur</dt><dd>2</dd></div>
-                  <div><dt>Kamar mandi</dt><dd>1, kloset duduk</dd></div>
-                  <div><dt>Lantai</dt><dd>Granit 60×60</dd></div>
-                  <div><dt>Pagar</dt><dd>Besi, termasuk</dd></div>
-                  <div><dt>Listrik</dt><dd>2.200 W</dd></div>
+                  <div><dt class="sr-only">Kamar tidur</dt><dd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V7"/><path d="M3 14h18v4"/><path d="M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11.5" r="1.5"/></svg><span>2 Kamar tidur</span></dd></div>
+                  <div><dt class="sr-only">Kamar mandi</dt><dd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v2a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-2z"/><path d="M6 12V6a2 2 0 0 1 3.5-1.3"/><path d="M8 19l-1 2M16 19l1 2"/></svg><span>1 KM, kloset duduk</span></dd></div>
+                  <div><dt class="sr-only">Lantai</dt><dd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M12 3.5v17M3.5 12h17"/></svg><span>Granit 60×60</span></dd></div>
+                  <div><dt class="sr-only">Pagar</dt><dd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V7l1.5-2L8 7v13M11 20V7l1.5-2L14 7v13M17 20V7l1.5-2L20 7v13"/><path d="M3 10h19M3 16h19"/></svg><span>Pagar besi</span></dd></div>
+                  <div><dt class="sr-only">Listrik</dt><dd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6L13 3z"/></svg><span>Listrik 2.200 W</span></dd></div>
                 </dl>
                 <details class="unit-specs">
                   <summary>Spesifikasi teknis lengkap <span>18 item</span></summary>
@@ -655,86 +616,31 @@
     <!-- ========================================== -->
     <!-- 5. SECTION INFORMASI & PENJUALAN (LEADS)   -->
     <!-- ========================================== -->
-    <section id="contact" class="relative overflow-visible">
+    <section id="contact" class="contact-section">
+      <div class="contact-wrap">
+        <div class="contact-panel">
+          <div class="contact-body">
+            <p class="contact-eyebrow">Informasi &amp; Penjualan</p>
+            <h2 class="contact-title">Butuh brosur atau informasi lain?</h2>
+            <p class="contact-lead">Isi nama dan nomor telepon Anda. Brosur lengkap Batara Parkview bisa langsung Anda minta lewat WhatsApp.</p>
 
-      <!-- Top Strip: Paper Texture from Figma Reference (where lady's head rises) -->
-      <div class="hidden lg:block w-full h-48 lg:h-60 bg-cover bg-center relative"
-        style="background-image: url('assets/images/section4/paper-texture.jpeg');">
-      </div>
-
-      <!-- Main Dark Green Container -->
-      <div class="bg-[#15311e] text-white relative">
-        <div
-          class="max-w-[1200px] mx-auto px-6 sm:px-10 lg:px-14 xl:px-16 pt-10 pb-12 sm:pt-14 sm:pb-16 lg:pt-16 lg:pb-20 relative">
-
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-
-            <!-- Left: Lead Capture Form (Figma Section 4 Assets) -->
-            <div class="lg:col-span-7 xl:col-span-7 space-y-5 sm:space-y-6 relative z-10">
-              <!-- Vector Title & Subtitle from Figma -->
-              <div class="space-y-2.5 sm:space-y-3">
-                <div>
-                  <img src="assets/images/section4/Informasi & Penjualan.svg" alt="Informasi & Penjualan"
-                    class="h-7 sm:h-9 md:h-11 lg:h-[44px] w-auto object-contain">
-                  <h2 class="sr-only">Informasi & Penjualan</h2>
-                </div>
-                <div>
-                  <img src="assets/images/section4/Butuh brosur atau informasi lain_.svg"
-                    alt="Butuh brosur atau informasi lain?" class="h-4 sm:h-5 md:h-6 w-auto object-contain opacity-95">
-                  <p class="sr-only">Butuh brosur atau informasi lain? Tim kami siap membantu Anda.</p>
-                </div>
+            <form id="homeLeadForm" onsubmit="handleLeadSubmit(event)" class="contact-form">
+              <div class="contact-field">
+                <label for="homeLeadFormName">Nama lengkap</label>
+                <input type="text" id="homeLeadFormName" name="nama" required autocomplete="name" placeholder="Contoh: Budi Santoso">
               </div>
-
-              <!-- Form with Figma Labels, Inputs & Button -->
-              <form id="homeLeadForm" onsubmit="handleLeadSubmit(event)" class="space-y-5 pt-1">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
-                  <!-- Nama Lengkap Field -->
-                  <div>
-                    <label for="leadName" class="block mb-2">
-                      <img src="assets/images/section4/Nama Lengkap.svg" alt="Nama Lengkap"
-                        class="h-3.5 sm:h-4 md:h-[18px] w-auto object-contain">
-                      <span class="sr-only">Nama Lengkap</span>
-                    </label>
-                    <input type="text" id="leadName" name="nama" required placeholder="Nama Lengkap"
-                      class="w-full px-5 py-3.5 sm:py-4 rounded-[6.2px] bg-white text-batara-dark font-poppins placeholder-[#b3b3b3] text-base focus:outline-none focus:ring-2 focus:ring-[#86cf5e] shadow-sm transition-all">
-                  </div>
-                  <!-- Nomor Telepon Field -->
-                  <div>
-                    <label for="leadPhone" class="block mb-2">
-                      <img src="assets/images/section4/Nomor Telepon.svg" alt="Nomor Telepon"
-                        class="h-3.5 sm:h-4 md:h-[18px] w-auto object-contain">
-                      <span class="sr-only">Nomor Telepon</span>
-                    </label>
-                    <input type="tel" id="leadPhone" name="telepon" required placeholder="Nomor Telepon"
-                      class="w-full px-5 py-3.5 sm:py-4 rounded-[6.2px] bg-white text-batara-dark font-poppins placeholder-[#b3b3b3] text-base focus:outline-none focus:ring-2 focus:ring-[#86cf5e] shadow-sm transition-all">
-                  </div>
-                </div>
-
-                <!-- Submit Button Vector from Figma -->
-                <div class="pt-1">
-                  <button type="submit"
-                    class="w-full bg-[#86cf5e] hover:bg-[#78c250] hover:scale-[1.01] active:scale-[0.99] h-[54px] sm:h-[62px] rounded-[6.2px] flex items-center justify-center transition-all duration-200 shadow-lg group">
-                    <img src="assets/images/section4/AMBIL BROSUR!.svg" alt="AMBIL BROSUR!"
-                      class="h-4 sm:h-5 md:h-[22px] w-auto object-contain group-hover:scale-105 transition-transform duration-200">
-                    <span class="sr-only">AMBIL BROSUR!</span>
-                  </button>
-                </div>
-              </form>
-            </div>
-
-            <!-- Right: Spacing Column for Grid -->
-            <div class="hidden lg:block lg:col-span-5 xl:col-span-5"></div>
+              <div class="contact-field">
+                <label for="homeLeadFormPhone">Nomor telepon</label>
+                <input type="tel" id="homeLeadFormPhone" name="telepon" required autocomplete="tel" inputmode="tel" placeholder="08xx xxxx xxxx">
+              </div>
+              <button type="submit" class="contact-submit">Ambil brosur</button>
+            </form>
           </div>
 
-          <!-- Desktop Customer Service Representative: Rising upwards out of green box into paper texture -->
-          <div
-            class="hidden lg:block absolute bottom-0 right-0 lg:right-2 xl:right-8 2xl:right-16 pointer-events-none z-20">
-            <img src="assets/images/section4/customer-service.png" alt="Customer Service Representative Batara Parkview"
-              class="w-auto h-[620px] lg:h-[700px] xl:h-[780px] max-w-none object-contain object-bottom drop-shadow-2xl">
-          </div>
-
+          <figure class="contact-figure" aria-hidden="true">
+            <img src="assets/images/customer-service.webp" alt="" width="649" height="1000" loading="lazy" decoding="async">
+          </figure>
         </div>
-
       </div>
     </section>
 
@@ -934,7 +840,7 @@
           <div class="flex items-center gap-3">
             <div
               class="relative w-11 h-11 sm:w-12 sm:h-12 rounded-full overflow-hidden border-2 border-white/90 shadow-md bg-white flex-shrink-0">
-              <img src="assets/images/section4/customer-service.png" alt="Customer Service Representative"
+              <img src="assets/images/customer-service.webp" alt="Customer Service Representative"
                 class="w-full h-full object-cover object-top">
               <span class="w-3 h-3 bg-emerald-400 border-2 border-white rounded-full absolute bottom-0 right-0"></span>
             </div>
@@ -1130,7 +1036,7 @@
       </nav>
     </aside>
 
-    <script src="assets/js/main.js?v=2.4"></script>
+    <script src="assets/js/main.js?v=3.0"></script>
 </body>
 
 </html>
