@@ -163,7 +163,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const waText = encodeURIComponent(`Halo Marketing Batara Parkview, saya ${name} (${phone}). Saya tertarik dan ingin mendapatkan brosur digital serta informasi unit.`);
     const waBtn = document.getElementById('modalWaBtn');
     if (waBtn) {
-      waBtn.href = `https://wa.me/6281234567890?text=${waText}`;
+      waBtn.href = `https://wa.me/628111816415?text=${waText}`;
     }
 
     const brochureModal = document.getElementById('brochureModal');
@@ -173,7 +173,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     setTimeout(() => {
-      window.open(`https://wa.me/6281234567890?text=${waText}`, '_blank');
+      window.open(`https://wa.me/628111816415?text=${waText}`, '_blank');
     }, 1000);
 
     form.reset();
@@ -327,7 +327,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Quick action helper for WhatsApp topics
 function sendWaMessage(topic) {
-  const phone = '6281234567890';
+  const phone = '628111816415';
   let message = 'Halo Marketing Batara Parkview, saya ingin informasi lebih lanjut mengenai hunian Batara Parkview.';
   
   if (topic === 'brosur') {
@@ -397,7 +397,7 @@ window.closePromoModal = function(dontShowAgain = false) {
 
 // WhatsApp CTA from Promo Modal
 window.claimMonthlyPromo = function() {
-  const phone = '6281234567890';
+  const phone = '628111816415';
   const msg = (window.MONTHLY_PROMO_CONFIG && window.MONTHLY_PROMO_CONFIG.whatsappMessage) 
     ? window.MONTHLY_PROMO_CONFIG.whatsappMessage 
     : 'Halo Marketing Batara Parkview, saya ingin klaim Promo SHOCKTOBER Batara Parkview!';
@@ -554,7 +554,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (waKprBtn) {
       const typeName = typeSelect.options[typeSelect.selectedIndex].text;
       const waMsg = `Halo Marketing Batara Parkview, saya telah mencoba simulasi KPR untuk ${typeName} dengan tenor ${years} tahun (estimasi cicilan ${formattedAmount}/bulan). Saya ingin konsultasi pengajuan KPR.`;
-      waKprBtn.href = `https://wa.me/6281234567890?text=${encodeURIComponent(waMsg)}`;
+      waKprBtn.href = `https://wa.me/628111816415?text=${encodeURIComponent(waMsg)}`;
     }
   };
 
