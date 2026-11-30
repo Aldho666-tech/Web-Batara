@@ -565,309 +565,97 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // ==========================================
-// Tipe Rumah Interactive Features
+// Tipe Rumah: slider kiri-kanan (scroll-snap), filter, lompat ke unit
 // ==========================================
-window.switchUnitView = function(unitId, viewType) {
-  const card = document.getElementById(unitId);
-  if (!card) return;
-  const fasadImg = card.querySelector('.unit-fasad-container');
-  const denahImg = card.querySelector('.unit-denah-container');
-  const fasadBtn = card.querySelector('.btn-view-fasad');
-  const denahBtn = card.querySelector('.btn-view-denah');
-
-  if (viewType === 'fasad') {
-    if (fasadImg) fasadImg.classList.remove('hidden');
-    if (denahImg) denahImg.classList.add('hidden');
-    if (fasadBtn) {
-      fasadBtn.classList.add('bg-batara-dark', 'text-white', 'shadow-xs');
-      fasadBtn.classList.remove('bg-white', 'text-gray-600', 'hover:bg-gray-100');
-    }
-    if (denahBtn) {
-      denahBtn.classList.remove('bg-batara-dark', 'text-white', 'shadow-xs');
-      denahBtn.classList.add('bg-white', 'text-gray-600', 'hover:bg-gray-100');
-    }
-  } else {
-    if (fasadImg) fasadImg.classList.add('hidden');
-    if (denahImg) denahImg.classList.remove('hidden');
-    if (denahBtn) {
-      denahBtn.classList.add('bg-batara-dark', 'text-white', 'shadow-xs');
-      denahBtn.classList.remove('bg-white', 'text-gray-600', 'hover:bg-gray-100');
-    }
-    if (fasadBtn) {
-      fasadBtn.classList.remove('bg-batara-dark', 'text-white', 'shadow-xs');
-      fasadBtn.classList.add('bg-white', 'text-gray-600', 'hover:bg-gray-100');
-    }
-  }
-};
-
-window.toggleUnitSpecs = function(specId, btn) {
-  const specEl = document.getElementById(specId);
-  if (!specEl) return;
-  const isHidden = specEl.classList.contains('hidden');
-  if (isHidden) {
-    specEl.classList.remove('hidden');
-    if (btn) {
-      const textSpan = btn.querySelector('.spec-toggle-text');
-      const arrowSpan = btn.querySelector('.spec-toggle-arrow');
-      if (textSpan) textSpan.textContent = 'Sembunyikan Spesifikasi Material';
-      if (arrowSpan) arrowSpan.style.transform = 'rotate(180deg)';
-    }
-  } else {
-    specEl.classList.add('hidden');
-    if (btn) {
-      const textSpan = btn.querySelector('.spec-toggle-text');
-      const arrowSpan = btn.querySelector('.spec-toggle-arrow');
-      if (textSpan) textSpan.textContent = 'Lihat 15 Spesifikasi Konstruksi Lengkap';
-      if (arrowSpan) arrowSpan.style.transform = 'rotate(0deg)';
-    }
-  }
-};
-
-// ==========================================
-// GSAP & Framer-Style Parallax Pinned Cards Engine
-// ==========================================
-let currentTipeCategory = 'all';
 window.tipeVisibleCards = [];
 window.tipeActiveCardIndex = 0;
-window.tipeCardTimeline = null;
-window.tipeScrollTrigger = null;
 
-const UNIT_DISPLAY_NAMES = {
-  'kalmia': 'Kalmia 30/60 (Subsidi)',
-  'krisan': 'Krisan 30/60 (Subsidi)',
-  'daisy': 'Daisy 30/60 (Subsidi)',
-  'amarilys': 'Amarilys 30/60 (Komersil)',
-  'amarilys-plus': 'Amarilys Plus 30/60 (Komersil)'
-};
-
-function updateActiveUnitUI(cardIndex) {
-  window.tipeActiveCardIndex = cardIndex;
-  const cards = window.tipeVisibleCards;
-  if (!cards || !cards[cardIndex]) return;
-
-  const activeCard = cards[cardIndex];
-  const unitId = activeCard.id;
-  const total = cards.length;
-  const currentNum = cardIndex + 1;
-
-  // Update Status Pill
-  const statusLabel = document.getElementById('stackActiveUnitLabel');
-  if (statusLabel) {
-    const displayName = UNIT_DISPLAY_NAMES[unitId] || activeCard.querySelector('h3')?.innerText?.trim() || unitId.toUpperCase();
-    statusLabel.textContent = `Unit ${currentNum} dari ${total}: ${displayName}`;
-  }
-
-  // Update Jump Pills
-  const jumpPills = document.querySelectorAll('.unit-jump-pill');
-  jumpPills.forEach(pill => {
-    if (pill.getAttribute('data-unit') === unitId) {
-      pill.classList.add('bg-batara-dark', 'text-white', 'shadow-xs');
-      pill.classList.remove('text-gray-500', 'hover:bg-gray-100');
-    } else {
-      pill.classList.remove('bg-batara-dark', 'text-white', 'shadow-xs');
-      pill.classList.add('text-gray-500', 'hover:bg-gray-100');
-    }
-  });
+function tipeUnits() {
+  return Array.from(document.querySelectorAll('.tipe-unit'));
+}
+function tipeTrack() {
+  return document.getElementById('tipeUnitList');
+}
+function pad2(n) {
+  return String(n).padStart(2, '0');
 }
 
-function initGsapCardStack(category = 'all') {
-  currentTipeCategory = category;
-  const container = document.getElementById('tipeStackContainer');
-  const stage = document.getElementById('tipeStackStage');
-  if (!container || !stage) return;
+function setActiveUnit(index) {
+  const cards = window.tipeVisibleCards;
+  if (!cards.length) return;
+  index = Math.max(0, Math.min(index, cards.length - 1));
+  window.tipeActiveCardIndex = index;
+  const unitId = cards[index].id;
 
-  // Clean up any previous ScrollTrigger / Timeline
-  if (window.tipeScrollTrigger) {
-    window.tipeScrollTrigger.kill();
-    window.tipeScrollTrigger = null;
+  document.querySelectorAll('.unit-jump-pill').forEach(link => {
+    const active = link.getAttribute('data-unit') === unitId;
+    link.classList.toggle('is-active', active);
+    if (active) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  });
+  cards.forEach((c, i) => c.setAttribute('aria-hidden', i === index ? 'false' : 'true'));
+
+  const now = document.getElementById('unitCounterNow');
+  const total = document.getElementById('unitCounterTotal');
+  if (now) now.textContent = pad2(index + 1);
+  if (total) total.textContent = pad2(cards.length);
+
+  const arrows = document.querySelectorAll('.unit-arrow');
+  if (arrows.length === 2) {
+    arrows[0].disabled = index === 0;
+    arrows[1].disabled = index === cards.length - 1;
   }
-  if (window.tipeCardTimeline) {
-    window.tipeCardTimeline.kill();
-    window.tipeCardTimeline = null;
+}
+
+function scrollTrackTo(index, smooth) {
+  const track = tipeTrack();
+  const card = window.tipeVisibleCards[index];
+  if (!track || !card) return;
+  track.scrollTo({ left: card.offsetLeft - track.offsetLeft, behavior: smooth === false ? 'auto' : 'smooth' });
+  setActiveUnit(index);
+}
+
+function revealSlider() {
+  const slider = document.querySelector('.unit-slider');
+  if (!slider) return;
+  const top = slider.getBoundingClientRect().top;
+  if (top < 0 || top > window.innerHeight * 0.6) {
+    slider.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
+}
 
-  const allCards = Array.from(document.querySelectorAll('.tipe-stack-card'));
-  const visibleCards = allCards.filter(c => {
-    const cat = c.getAttribute('data-category');
-    return category === 'all' || cat === category;
+function applyTipeFilter(category) {
+  const units = tipeUnits();
+  window.tipeVisibleCards = units.filter(u => category === 'all' || u.dataset.category === category);
+  units.forEach(u => {
+    const show = window.tipeVisibleCards.includes(u);
+    u.hidden = !show;
+    const link = document.querySelector(`.unit-jump-pill[data-unit="${u.id}"]`);
+    if (link) link.style.display = show ? '' : 'none';
   });
-
-  window.tipeVisibleCards = visibleCards;
-
-  // Hide or show pills according to active category
-  allCards.forEach(c => {
-    const pill = document.querySelector(`.unit-jump-pill[data-unit="${c.id}"]`);
-    const isVisible = visibleCards.includes(c);
-    if (pill) {
-      pill.style.display = isVisible ? '' : 'none';
-    }
-    if (!isVisible) {
-      c.style.display = 'none';
-      if (typeof gsap !== 'undefined') {
-        gsap.set(c, { clearProps: 'all' });
-      }
-    } else {
-      c.style.display = 'block';
-    }
-  });
-
-  if (!visibleCards.length) return;
-
-  // Check if GSAP is available
-  if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
-    console.warn('GSAP or ScrollTrigger not loaded, fallback to static layout');
-    visibleCards.forEach(card => {
-      card.style.position = 'relative';
-      card.style.marginBottom = '2rem';
-    });
-    return;
-  }
-
-  gsap.registerPlugin(ScrollTrigger);
-
-  const totalCards = visibleCards.length;
-
-  // Reset all visible cards
-  visibleCards.forEach((card, i) => {
-    gsap.set(card, {
-      position: 'absolute',
-      top: 0,
-      left: 0,
-      width: '100%',
-      height: '100%',
-      yPercent: i === 0 ? 0 : 100,
-      scale: 1,
-      opacity: 1,
-      filter: 'brightness(1)',
-      zIndex: 10 + i
-    });
-  });
-
-  updateActiveUnitUI(0);
-
-  if (totalCards <= 1) {
-    // Only 1 card, no pinning necessary
-    return;
-  }
-
-  // Reading dwell duration & glide transition duration
-  const dwellDuration = 1.0;
-  const transDuration = 1.0;
-  const stepDuration = dwellDuration + transDuration;
-  const totalDuration = totalCards * dwellDuration + (totalCards - 1) * transDuration;
-
-  // Pre-calculate resting centers for each card so snap and jump land exactly on full reading view
-  window.tipeCardProgressCenters = visibleCards.map((_, i) => {
-    const centerTime = i * stepDuration + dwellDuration * 0.5;
-    return centerTime / totalDuration;
-  });
-
-  // Create GSAP Timeline for Scrubbed Stacking with Reading Dwell Window
-  const tl = gsap.timeline();
-
-  visibleCards.forEach((card, i) => {
-    // Initial dwell window: card stays 100% stationary so user can read first
-    tl.to({}, { duration: dwellDuration });
-
-    if (i < totalCards - 1) {
-      const nextCard = visibleCards[i + 1];
-
-      // Smooth cinematic transition between current card and next card
-      tl.to(card, {
-        scale: 0.92,
-        yPercent: -4,
-        opacity: 0.4,
-        filter: 'brightness(0.65)',
-        duration: transDuration,
-        ease: 'power2.inOut'
-      })
-      .to(nextCard, {
-        yPercent: 0,
-        scale: 1,
-        opacity: 1,
-        filter: 'brightness(1)',
-        duration: transDuration,
-        ease: 'power2.inOut'
-      }, `<`);
-    }
-  });
-
-  // Calculate ample scroll distance: generous travel per card so reading doesn't feel rushed
-  const scrollDistance = (totalCards - 1) * Math.max(window.innerHeight * 1.3, 1000);
-
-  window.tipeScrollTrigger = ScrollTrigger.create({
-    trigger: '#tipeStackContainer',
-    start: 'top top+=110',
-    end: () => `+=${scrollDistance}`,
-    pin: true,
-    scrub: 0.7, // Buttery smooth spring scrub feel like Framer
-    animation: tl,
-    anticipatePin: 1,
-    invalidateOnRefresh: true,
-    snap: {
-      snapTo: window.tipeCardProgressCenters,
-      duration: { min: 0.25, max: 0.55 },
-      delay: 0.12,
-      ease: 'power2.out'
-    },
-    onUpdate: (self) => {
-      const progress = self.progress;
-      // Find closest card center
-      let closestIdx = 0;
-      let minDiff = Infinity;
-      window.tipeCardProgressCenters.forEach((center, idx) => {
-        const diff = Math.abs(progress - center);
-        if (diff < minDiff) {
-          minDiff = diff;
-          closestIdx = idx;
-        }
-      });
-      updateActiveUnitUI(closestIdx);
-    }
-  });
-
-  window.tipeCardTimeline = tl;
+  const track = tipeTrack();
+  if (track) track.scrollTo({ left: 0, behavior: 'auto' });
+  setActiveUnit(0);
 }
 
 window.goToUnitCard = function(unitId) {
-  const cards = window.tipeVisibleCards || [];
-  const targetIndex = cards.findIndex(c => c.id === unitId);
-  if (targetIndex === -1) return;
-
-  const st = window.tipeScrollTrigger;
-  const centers = window.tipeCardProgressCenters;
-  if (!st || cards.length <= 1 || !centers) {
-    const el = document.getElementById(unitId);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
-    return;
-  }
-
-  const targetProgress = centers[targetIndex];
-  const targetScrollY = st.start + targetProgress * (st.end - st.start);
-
-  window.scrollTo({
-    top: targetScrollY,
-    behavior: 'smooth'
-  });
+  const index = window.tipeVisibleCards.findIndex(c => c.id === unitId);
+  if (index === -1) return;
+  scrollTrackTo(index);
+  revealSlider();
+  if (history.replaceState) history.replaceState(null, '', '#' + unitId);
 };
 
 window.nextUnitCard = function() {
-  const cards = window.tipeVisibleCards || [];
-  if (cards.length <= 1) return;
-  const nextIdx = Math.min(window.tipeActiveCardIndex + 1, cards.length - 1);
-  window.goToUnitCard(cards[nextIdx].id);
+  scrollTrackTo(window.tipeActiveCardIndex + 1);
 };
 
 window.prevUnitCard = function() {
-  const cards = window.tipeVisibleCards || [];
-  if (cards.length <= 1) return;
-  const prevIdx = Math.max(window.tipeActiveCardIndex - 1, 0);
-  window.goToUnitCard(cards[prevIdx].id);
+  scrollTrackTo(window.tipeActiveCardIndex - 1);
 };
 
 window.filterTipeRumah = function(category, btn) {
-  const btns = document.querySelectorAll('.tipe-filter-btn');
-  btns.forEach(b => {
+  document.querySelectorAll('.tipe-filter-btn').forEach(b => {
     b.classList.remove('bg-batara-dark', 'text-white', 'shadow-xs');
     b.classList.add('bg-transparent', 'text-gray-600');
   });
@@ -875,30 +663,55 @@ window.filterTipeRumah = function(category, btn) {
     btn.classList.add('bg-batara-dark', 'text-white', 'shadow-xs');
     btn.classList.remove('bg-transparent', 'text-gray-600');
   }
-
-  // Smooth scroll back to top of stack container if we were mid-scroll
-  const container = document.getElementById('tipeStackContainer');
-  if (container && window.scrollY > container.offsetTop) {
-    window.scrollTo({
-      top: container.offsetTop - 120,
-      behavior: 'auto'
-    });
-  }
-
-  setTimeout(() => {
-    initGsapCardStack(category);
-    if (typeof ScrollTrigger !== 'undefined') {
-      ScrollTrigger.refresh();
-    }
-  }, 50);
+  applyTipeFilter(category);
+  revealSlider();
 };
 
-// Initialize on DOM ready
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', () => initGsapCardStack('all'));
-} else {
-  initGsapCardStack('all');
+function initTipeUnitSlider() {
+  const track = tipeTrack();
+  if (!track) return;
+  applyTipeFilter('all');
+
+  // Unit aktif mengikuti posisi geser (swipe / trackpad / tombol)
+  let ticking = false;
+  track.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const cards = window.tipeVisibleCards;
+      let best = 0, bestDist = Infinity;
+      cards.forEach((c, i) => {
+        const d = Math.abs((c.offsetLeft - track.offsetLeft) - track.scrollLeft);
+        if (d < bestDist) { bestDist = d; best = i; }
+      });
+      if (best !== window.tipeActiveCardIndex) setActiveUnit(best);
+      ticking = false;
+    });
+  }, { passive: true });
+
+  // Panah keyboard saat slider difokuskan
+  track.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); window.nextUnitCard(); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); window.prevUnitCard(); }
+  });
+
+  // Jaga posisi slide saat ukuran layar berubah
+  window.addEventListener('resize', () => scrollTrackTo(window.tipeActiveCardIndex, false));
+
+  // Buka langsung unit dari URL, mis. tipe-rumah.html#amarilys
+  const hash = decodeURIComponent(location.hash.replace('#', ''));
+  const fromHash = window.tipeVisibleCards.findIndex(c => c.id === hash);
+  if (fromHash > 0) {
+    requestAnimationFrame(() => {
+      scrollTrackTo(fromHash, false);
+      const slider = document.querySelector('.unit-slider');
+      if (slider) slider.scrollIntoView({ block: 'start' });
+    });
+  }
 }
 
-
-
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initTipeUnitSlider);
+} else {
+  initTipeUnitSlider();
+}
