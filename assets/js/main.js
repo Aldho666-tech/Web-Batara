@@ -328,7 +328,7 @@ document.addEventListener('DOMContentLoaded', () => {
 // Quick action helper for WhatsApp topics
 function sendWaMessage(topic) {
   const phone = '628111816415';
-  let message = 'Halo Marketing Batara Parkview, saya ingin informasi lebih lanjut mengenai hunian Batara Parkview.';
+  let message = "Halo Tara! 👋\n\nSaya tertarik untuk memiliki hunian di Batara Parkview. Saya ingin mendapatkan informasi lebih lanjut mengenai pilihan tipe rumah, harga, promo terbaru, serta simulasi cicilan KPR.\n\nMohon bantu informasinya ya. Terima kasih! 😊";
   
   if (topic === 'brosur') {
     message = 'Halo Marketing Batara Parkview, saya ingin meminta E-Brosur dan Price List unit terbaru.';
